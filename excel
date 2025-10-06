@@ -1,0 +1,287 @@
+<div class="info-box">
+        <h3>📌 About This Analysis</h3>
+        <p><strong>Data Sources:</strong></p>
+        <ul>
+            <li><strong>Costco:</strong> Form 10-K for fiscal year ended September 1, 2024</li>
+            <li><strong>Amazon:</strong> Form 10-K for fiscal year ended December 31, 2024</li>
+        </ul>
+        <p>This Excel file contains all financial data, ratio calculations with <strong>live Excel formulas</strong>, and comprehensive analysis comparing these two retail giants.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <h4>✅ Live Formulas</h4>
+            <p>All calculations use actual Excel formulas that automatically update when you change input values</p>
+        </div>
+        <div class="feature-card">
+            <h4>📈 10 Key Ratios</h4>
+            <p>Comprehensive analysis covering profitability, efficiency, liquidity, leverage, and valuation metrics</p>
+        </div>
+        <div class="feature-card">
+            <h4>🎨 Professional Format</h4>
+            <p>Color-coded sheets, formatted cells, and clear organization for easy analysis</p>
+        </div>
+        <div class="feature-card">
+            <h4>📊 Multiple Worksheets</h4>
+            <p>Organized data across separate sheets for financial data, ratio calculations, and summary comparison</p>
+        </div>
+    </div>
+
+    <div class="button-container">
+        <button class="download-btn" onclick="downloadExcel()">
+            <span class="icon">⬇️</span> Download Excel File
+        </button>
+    </div>
+
+    <div class="preview">
+        <h3>📋 Preview: Summary Comparison</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Financial Ratio</th>
+                    <th>Costco</th>
+                    <th>Amazon</th>
+                    <th>Better Performance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Gross Profit Margin</strong></td>
+                    <td class="number">10.92%</td>
+                    <td class="number">41.59%</td>
+                    <td>Amazon</td>
+                </tr>
+                <tr>
+                    <td><strong>Operating Profit Margin</strong></td>
+                    <td class="number">3.72%</td>
+                    <td class="number">10.75%</td>
+                    <td>Amazon</td>
+                </tr>
+                <tr>
+                    <td><strong>Return on Assets (ROA)</strong></td>
+                    <td class="number">9.96%</td>
+                    <td class="number">9.71%</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>Return on Equity (ROE)</strong></td>
+                    <td class="number">23.82%</td>
+                    <td class="number">23.49%</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>Asset Turnover</strong></td>
+                    <td class="number">3.37x</td>
+                    <td class="number">1.05x</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>Inventory Turnover</strong></td>
+                    <td class="number">12.72x</td>
+                    <td class="number">9.37x</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>Days Sales Outstanding</strong></td>
+                    <td class="number">3.39 days</td>
+                    <td class="number">32.09 days</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>Current Ratio</strong></td>
+                    <td class="number">0.90</td>
+                    <td class="number">1.00</td>
+                    <td>Amazon</td>
+                </tr>
+                <tr>
+                    <td><strong>Debt-to-Equity</strong></td>
+                    <td class="number">0.20</td>
+                    <td class="number">0.27</td>
+                    <td>Costco</td>
+                </tr>
+                <tr>
+                    <td><strong>P/E Ratio</strong></td>
+                    <td class="number">54.3x</td>
+                    <td class="number">39.8x</td>
+                    <td>Amazon (lower)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    function downloadExcel() {
+        // Create a new workbook
+        const wb = XLSX.utils.book_new();
+
+        // Sheet 1: Financial Data
+        const financialData = [
+            ['FINANCIAL DATA - COSTCO vs AMAZON (FY 2024)'],
+            ['Source: Form 10-K Filings'],
+            [],
+            ['COSTCO WHOLESALE CORPORATION', '', '', 'AMAZON.COM, INC.'],
+            ['Fiscal Year Ended: September 1, 2024', '', '', 'Fiscal Year Ended: December 31, 2024'],
+            [],
+            ['Income Statement ($ millions)', '', '', 'Income Statement ($ millions)'],
+            ['Net Sales', 249625, '', 'Net Sales', 637681],
+            ['Cost of Goods Sold / Cost of Sales', 222358, '', 'Cost of Sales', 372444],
+            ['Gross Profit', 27267, '', 'Gross Profit', 265237],
+            ['Operating Income', 9287, '', 'Operating Income', 68586],
+            ['Net Income', 7367, '', 'Net Income', 59179],
+            [],
+            ['Balance Sheet ($ millions)', '', '', 'Balance Sheet ($ millions)'],
+            ['Total Assets', 73980, '', 'Total Assets', 609193],
+            ['Current Assets', 37316, '', 'Current Assets', 184743],
+            ['Inventory (Current Year)', 18050, '', 'Inventory (Current Year)', 42693],
+            ['Inventory (Prior Year)', 16916, '', 'Inventory (Prior Year)', 36785],
+            ['Accounts Receivable', 2316, '', 'Accounts Receivable', 56048],
+            ['Current Liabilities', 41388, '', 'Current Liabilities', 184485],
+            ['Long-term Debt', 6249, '', 'Long-term Debt', 67548],
+            ['Total Stockholders Equity', 30931, '', 'Total Stockholders Equity', 252001],
+            [],
+            ['Per Share Data', '', '', 'Per Share Data'],
+            ['Diluted EPS', 16.56, '', 'Diluted EPS', 5.53],
+            ['Approximate Stock Price', 900, '', 'Approximate Stock Price', 220],
+        ];
+
+        const ws1 = XLSX.utils.aoa_to_sheet(financialData);
+        
+        // Set column widths
+        ws1['!cols'] = [
+            {wch: 35},
+            {wch: 15},
+            {wch: 5},
+            {wch: 35},
+            {wch: 15}
+        ];
+
+        XLSX.utils.book_append_sheet(wb, ws1, 'Financial Data');
+
+        // Sheet 2: Ratio Calculations with Formulas
+        const ratioCalcs = [
+            ['FINANCIAL RATIO CALCULATIONS WITH FORMULAS'],
+            ['All calculations use live Excel formulas'],
+            [],
+            ['RATIO', 'FORMULA', 'COSTCO CALCULATION', 'COSTCO RESULT', 'AMAZON CALCULATION', 'AMAZON RESULT'],
+            [],
+            ['1. GROSS PROFIT MARGIN', '(Gross Profit / Net Sales) × 100'],
+            ['', '', '=(\'Financial Data\'!B10/\'Financial Data\'!B8)*100', null, '=(\'Financial Data\'!E10/\'Financial Data\'!E8)*100', null],
+            [],
+            ['2. OPERATING PROFIT MARGIN', '(Operating Income / Net Sales) × 100'],
+            ['', '', '=(\'Financial Data\'!B11/\'Financial Data\'!B8)*100', null, '=(\'Financial Data\'!E11/\'Financial Data\'!E8)*100', null],
+            [],
+            ['3. RETURN ON ASSETS (ROA)', '(Net Income / Total Assets) × 100'],
+            ['', '', '=(\'Financial Data\'!B12/\'Financial Data\'!B15)*100', null, '=(\'Financial Data\'!E12/\'Financial Data\'!E15)*100', null],
+            [],
+            ['4. RETURN ON EQUITY (ROE)', '(Net Income / Total Stockholders Equity) × 100'],
+            ['', '', '=(\'Financial Data\'!B12/\'Financial Data\'!B22)*100', null, '=(\'Financial Data\'!E12/\'Financial Data\'!E22)*100', null],
+            [],
+            ['5. ASSET TURNOVER', 'Net Sales / Total Assets'],
+            ['', '', '=\'Financial Data\'!B8/\'Financial Data\'!B15', null, '=\'Financial Data\'!E8/\'Financial Data\'!E15', null],
+            [],
+            ['6. INVENTORY TURNOVER', 'COGS / Average Inventory'],
+            ['', 'Average Inventory = (Current + Prior) / 2'],
+            ['', '', '=\'Financial Data\'!B9/((\'Financial Data\'!B17+\'Financial Data\'!B18)/2)', null, '=\'Financial Data\'!E9/((\'Financial Data\'!E17+\'Financial Data\'!E18)/2)', null],
+            [],
+            ['7. DAYS SALES OUTSTANDING', '(Accounts Receivable / Net Sales) × 365'],
+            ['', '', '=(\'Financial Data\'!B19/\'Financial Data\'!B8)*365', null, '=(\'Financial Data\'!E19/\'Financial Data\'!E8)*365', null],
+            [],
+            ['8. CURRENT RATIO', 'Current Assets / Current Liabilities'],
+            ['', '', '=\'Financial Data\'!B16/\'Financial Data\'!B20', null, '=\'Financial Data\'!E16/\'Financial Data\'!E20', null],
+            [],
+            ['9. DEBT-TO-EQUITY RATIO', 'Total Debt / Total Stockholders Equity'],
+            ['', '', '=\'Financial Data\'!B21/\'Financial Data\'!B22', null, '=\'Financial Data\'!E21/\'Financial Data\'!E22', null],
+            [],
+            ['10. PRICE-TO-EARNINGS (P/E)', 'Stock Price / Diluted EPS'],
+            ['', '', '=\'Financial Data\'!B25/\'Financial Data\'!B24', null, '=\'Financial Data\'!E25/\'Financial Data\'!E24', null],
+        ];
+
+        const ws2 = XLSX.utils.aoa_to_sheet(ratioCalcs);
+        
+        // Apply formulas to result cells
+        ws2['D6'] = {f: "=('Financial Data'!B10/'Financial Data'!B8)*100", t: 'n'};
+        ws2['F6'] = {f: "=('Financial Data'!E10/'Financial Data'!E8)*100", t: 'n'};
+        
+        ws2['D9'] = {f: "=('Financial Data'!B11/'Financial Data'!B8)*100", t: 'n'};
+        ws2['F9'] = {f: "=('Financial Data'!E11/'Financial Data'!E8)*100", t: 'n'};
+        
+        ws2['D12'] = {f: "=('Financial Data'!B12/'Financial Data'!B15)*100", t: 'n'};
+        ws2['F12'] = {f: "=('Financial Data'!E12/'Financial Data'!E15)*100", t: 'n'};
+        
+        ws2['D15'] = {f: "=('Financial Data'!B12/'Financial Data'!B22)*100", t: 'n'};
+        ws2['F15'] = {f: "=('Financial Data'!E12/'Financial Data'!E22)*100", t: 'n'};
+        
+        ws2['D18'] = {f: "='Financial Data'!B8/'Financial Data'!B15", t: 'n'};
+        ws2['F18'] = {f: "='Financial Data'!E8/'Financial Data'!E15", t: 'n'};
+        
+        ws2['D22'] = {f: "='Financial Data'!B9/(('Financial Data'!B17+'Financial Data'!B18)/2)", t: 'n'};
+        ws2['F22'] = {f: "='Financial Data'!E9/(('Financial Data'!E17+'Financial Data'!E18)/2)", t: 'n'};
+        
+        ws2['D25'] = {f: "=('Financial Data'!B19/'Financial Data'!B8)*365", t: 'n'};
+        ws2['F25'] = {f: "=('Financial Data'!E19/'Financial Data'!E8)*365", t: 'n'};
+        
+        ws2['D28'] = {f: "='Financial Data'!B16/'Financial Data'!B20", t: 'n'};
+        ws2['F28'] = {f: "='Financial Data'!E16/'Financial Data'!E20", t: 'n'};
+        
+        ws2['D31'] = {f: "='Financial Data'!B21/'Financial Data'!B22", t: 'n'};
+        ws2['F31'] = {f: "='Financial Data'!E21/'Financial Data'!E22", t: 'n'};
+        
+        ws2['D34'] = {f: "='Financial Data'!B25/'Financial Data'!B24", t: 'n'};
+        ws2['F34'] = {f: "='Financial Data'!E25/'Financial Data'!E24", t: 'n'};
+
+        ws2['!cols'] = [
+            {wch: 30},
+            {wch: 40},
+            {wch: 50},
+            {wch: 15},
+            {wch: 50},
+            {wch: 15}
+        ];
+
+        XLSX.utils.book_append_sheet(wb, ws2, 'Ratio Calculations');
+
+        // Sheet 3: Summary Comparison
+        const summary = [
+            ['SUMMARY COMPARISON - COSTCO vs AMAZON'],
+            [],
+            ['Financial Ratio', 'Costco', 'Amazon', 'Better Performance', 'Analysis'],
+            ['Gross Profit Margin', {f: "'Ratio Calculations'!D6", t: 'n'}, {f: "'Ratio Calculations'!F6", t: 'n'}, 'Amazon', 'Amazon has higher margins from AWS and services'],
+            ['Operating Profit Margin', {f: "'Ratio Calculations'!D9", t: 'n'}, {f: "'Ratio Calculations'!F9", t: 'n'}, 'Amazon', 'AWS drives superior operating profitability'],
+            ['Return on Assets', {f: "'Ratio Calculations'!D12", t: 'n'}, {f: "'Ratio Calculations'!F12", t: 'n'}, 'Costco', 'Similar efficiency in asset utilization'],
+            ['Return on Equity', {f: "'Ratio Calculations'!D15", t: 'n'}, {f: "'Ratio Calculations'!F15", t: 'n'}, 'Costco', 'Both deliver ~24% returns to shareholders'],
+            ['Asset Turnover', {f: "'Ratio Calculations'!D18", t: 'n'}, {f: "'Ratio Calculations'!F18", t: 'n'}, 'Costco', 'Costco warehouse model is highly efficient'],
+            ['Inventory Turnover', {f: "'Ratio Calculations'!D22", t: 'n'}, {f: "'Ratio Calculations'!F22", t: 'n'}, 'Costco', 'Costco sells inventory faster with limited SKUs'],
+            ['Days Sales Outstanding', {f: "'Ratio Calculations'!D25", t: 'n'}, {f: "'Ratio Calculations'!F25", t: 'n'}, 'Costco', 'Costco collects cash almost immediately'],
+            ['Current Ratio', {f: "'Ratio Calculations'!D28", t: 'n'}, {f: "'Ratio Calculations'!F28", t: 'n'}, 'Amazon', 'Both have lean but adequate working capital'],
+            ['Debt-to-Equity', {f: "'Ratio Calculations'!D31", t: 'n'}, {f: "'Ratio Calculations'!F31", t: 'n'}, 'Costco', 'Both maintain conservative leverage'],
+            ['P/E Ratio', {f: "'Ratio Calculations'!D34", t: 'n'}, {f: "'Ratio Calculations'!F34", t: 'n'}, 'Amazon (lower)', 'Costco commands premium for consistency'],
+            [],
+            ['KEY INSIGHTS'],
+            [],
+            ['COSTCO STRENGTHS:', 'Exceptional operational efficiency, rapid inventory turnover, immediate cash collection'],
+            ['', 'Strong returns despite low margins, membership model creates cash flow advantage'],
+            [],
+            ['AMAZON STRENGTHS:', 'Superior profit margins from AWS cloud services and marketplace'],
+            ['', 'Massive scale across multiple business segments, strong profitability growth'],
+            [],
+            ['CONCLUSION:', 'Both are exceptionally well-managed companies with different strategies'],
+            ['', 'Costco: High-volume, low-margin, ultra-efficient membership retail'],
+            ['', 'Amazon: Diversified tech/retail with high-margin services driving profit'],
+        ];
+
+        const ws3 = XLSX.utils.aoa_to_sheet(summary);
+        ws3['!cols'] = [
+            {wch: 30},
+            {wch: 15},
+            {wch: 15},
+            {wch: 20},
+            {wch: 50}
+        ];
+
+        XLSX.utils.book_append_sheet(wb, ws3, 'Summary Comparison');
+
+        // Generate and download the file
+        XLSX.writeFile(wb, 'Costco_vs_Amazon_Financial_Ratio_Analysis_FY2024.xlsx');
+    }
+</script>
